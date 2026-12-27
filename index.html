@@ -1,0 +1,303 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Для Лизы ❤️</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  background: #08030b;
+
+  color: white;
+
+  font-family: Arial, sans-serif;
+
+  overflow: hidden;
+
+}
+
+.scene {
+
+  height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  background: radial-gradient(circle, #520c27, #160711 60%, #050308);
+
+  padding: 20px;
+
+}
+
+#heart {
+
+  font-size: 65px;
+
+  margin-bottom: 35px;
+
+  animation: pulse 1.5s infinite;
+
+  filter: drop-shadow(0 0 20px #ff174f);
+
+}
+
+#message {
+
+  font-size: clamp(25px, 8vw, 42px);
+
+  font-weight: bold;
+
+  color: #ff638c;
+
+  text-shadow: 0 0 10px #ff174f, 0 0 30px #ff174f;
+
+  min-height: 130px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  transition: opacity .3s;
+
+}
+
+#hint {
+
+  color: #ffc0d0;
+
+  margin-top: 35px;
+
+  font-size: 15px;
+
+  letter-spacing: 2px;
+
+  animation: blink 1.5s infinite;
+
+}
+
+button {
+
+  margin-top: 25px;
+
+  border: 1px solid #ff638c;
+
+  border-radius: 30px;
+
+  padding: 15px 35px;
+
+  background: #a20d3c;
+
+  color: white;
+
+  font-size: 17px;
+
+  box-shadow: 0 0 25px #ff174f77;
+
+  cursor: pointer;
+
+}
+
+button:active {
+
+  transform: scale(.95);
+
+}
+
+@keyframes pulse {
+
+  50% { transform: scale(1.2); }
+
+}
+
+@keyframes blink {
+
+  50% { opacity: .3; }
+
+}
+
+.particle {
+
+  position: absolute;
+
+  color: #ff527d;
+
+  pointer-events: none;
+
+  animation: fly 4s linear forwards;
+
+}
+
+@keyframes fly {
+
+  from {
+
+    transform: translateY(0);
+
+    opacity: 1;
+
+  }
+
+  to {
+
+    transform: translateY(-100vh);
+
+    opacity: 0;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="scene">
+
+  <div id="heart">❤️</div>
+
+  <div id="message">
+
+    ЛИЗА, ЭТО ДЛЯ ТЕБЯ
+
+  </div>
+
+  <div id="hint">
+
+    НАЖМИ НА КНОПКУ ❤️
+
+  </div>
+
+  <button onclick="nextMessage()">
+
+    Открыть ❤️
+
+  </button>
+
+</div>
+
+<script>
+
+const messages = [
+
+  "Я ТЕБЯ ЛЮБЛЮ ❤️",
+
+  "ПРОСТИ МЕНЯ, ЛИЗА",
+
+  "МНЕ ОЧЕНЬ ЖАЛЬ",
+
+  "Я ХОЧУ ВСЁ ИСПРАВИТЬ",
+
+  "ТЫ ОЧЕНЬ ДОРОГА МНЕ ❤️",
+
+  "ПРОСТИ МЕНЯ ❤️"
+
+];
+
+let index = 0;
+
+function nextMessage() {
+
+  const message = document.getElementById("message");
+
+  const heart = document.getElementById("heart");
+
+  const hint = document.getElementById("hint");
+
+  const button = document.querySelector("button");
+
+  if (index >= messages.length) return;
+
+  message.style.opacity = 0;
+
+  setTimeout(() => {
+
+    message.textContent = messages[index];
+
+    message.style.opacity = 1;
+
+    heart.textContent =
+
+      index === messages.length - 1 ? "💖" : "❤️";
+
+    index++;
+
+    if (index >= messages.length) {
+
+      hint.textContent = "СПАСИБО, ЧТО ПРОЧИТАЛА ❤️";
+
+      button.textContent = "❤️";
+
+      button.disabled = true;
+
+      button.style.opacity = ".6";
+
+    } else {
+
+      hint.textContent = "НАЖМИ ЕЩЁ РАЗ";
+
+    }
+
+  }, 300);
+
+  createParticles();
+
+}
+
+function createParticles() {
+
+  for (let i = 0; i < 15; i++) {
+
+    const p = document.createElement("div");
+
+    p.className = "particle";
+
+    p.textContent = "♥";
+
+    p.style.left = Math.random() * 100 + "vw";
+
+    p.style.top = (50 + Math.random() * 50) + "vh";
+
+    p.style.fontSize = (12 + Math.random() * 20) + "px";
+
+    document.body.appendChild(p);
+
+    setTimeout(() => p.remove(), 4000);
+
+  }
+
+}
+
+</script>
+
+</body>
+
+</html>
